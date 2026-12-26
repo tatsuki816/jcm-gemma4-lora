@@ -1,0 +1,14 @@
+__pycache__/
+*.parquet
+データ/学習用/
+結果/*/adapters/*.safetensors
+*.safetensors
+.DS_Store
+データ/eJCM/
+データ/学習用_eJCM/
+結果/途中から続けるの試し.log
+結果/*/*_途中.jsonl
+結果/*/*_途中.仮
+データ/足した文.jsonl
+データ/学習用_eJCM_選んだ/
+結果/足した文の印/

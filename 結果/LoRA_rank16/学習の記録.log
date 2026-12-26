@@ -1,0 +1,207 @@
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+  iter   train_loss     tok/s     tokens
+     1    val 0.222    177.87s
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+  iter   train_loss     tok/s     tokens
+     1    val 0.222    123.79s
+    50    0.248 ▼        3      0.8k
+控えた：50 回、メモリの最大 9.9GB
+   100    0.243 ▼        1      1.6k
+控えた：100 回、メモリの最大 9.9GB
+   150    0.203 ▼        3      2.4k
+控えた：150 回、メモリの最大 9.9GB
+   200    0.237 ▲        3      3.2k
+控えた：200 回、メモリの最大 9.9GB
+   250    val 0.151    129.49s
+   250    0.210 ▼        3      4.0k
+控えた：250 回、メモリの最大 9.9GB
+   300    0.210 ▲        3      4.8k
+控えた：300 回、メモリの最大 9.9GB
+   350    0.213 ▲        1      5.6k
+控えた：350 回、メモリの最大 9.9GB
+   400    0.182 ▼        3      6.4k
+控えた：400 回、メモリの最大 9.9GB
+   450    0.211 ▲        3      7.2k
+控えた：450 回、メモリの最大 9.9GB
+   500    val 0.135    127.47s
+   500    0.204 ▼        2      8.0k
+控えた：500 回、メモリの最大 9.9GB
+  save  0000500_adapters.safetensors
+   550    0.225 ▲        3      8.8k
+控えた：550 回、メモリの最大 9.9GB
+   600    0.197 ▼        2      9.6k
+控えた：600 回、メモリの最大 9.9GB
+   650    0.222 ▲        3     10.4k
+控えた：650 回、メモリの最大 9.9GB
+   700    0.192 ▼        1     11.2k
+控えた：700 回、メモリの最大 9.9GB
+   750    val 0.118    128.37s
+   750    0.186 ▼        3     12.0k
+控えた：750 回、メモリの最大 9.9GB
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：750 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：750 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+train ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0% ·     3/1,747
+（メモリ不足で止まった。続きから学ばせた）
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：750 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+train ▏░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1% ·    13/1,747
+（メモリ不足で止まった。続きから学ばせた）
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：750 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+   800    0.211 ▼        4      0.8k
+控えた：800 回、メモリの最大 10.0GB
+   850    0.184 ▼        3      1.6k
+控えた：850 回、メモリの最大 10.0GB
+   900    0.215 ▲        2      2.4k
+控えた：900 回、メモリの最大 11.7GB
+   950    0.225 ▲        2      3.2k
+控えた：950 回、メモリの最大 11.7GB
+train ████▏░░░░░░░░░░░░░░░░░░░░░░░░░  14% ·   244/1,747
+（メモリ不足で止まった。続きから学ばせた）
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：950 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+  1000    val 0.124    128.60s
+  1000    0.180 ▼        2      0.8k
+控えた：1000 回、メモリの最大 6.4GB
+  save  0001000_adapters.safetensors
+  1050    0.159 ▼        2      1.6k
+控えた：1050 回、メモリの最大 6.4GB
+Loading configuration file 設定/rank16.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           ~/local-ai/models/gemma-4-e4b-it-4bit                                                │
+│    type            lora · 16 layers · rank 16                                                                        │
+│    dataset         データ/学習用                                                                                     │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   8 · 1,747                                                                                         │
+│    max seq         256                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.185% (13.828M/7463.013M)
+途中から続ける：1050 回まで済んでいる
+  iter   train_loss     tok/s     tokens
+  1100    0.201 ▼        3      0.8k
+控えた：1100 回、メモリの最大 6.4GB
+  1150    0.182 ▼        3      1.6k
+控えた：1150 回、メモリの最大 6.4GB
+  1200    0.183 ▲        3      2.4k
+控えた：1200 回、メモリの最大 6.4GB
+  1250    val 0.127    126.11s
+  1250    0.192 ▲        3      3.2k
+控えた：1250 回、メモリの最大 6.4GB
+  1300    0.185 ▼        3      4.0k
+控えた：1300 回、メモリの最大 6.4GB
+  1350    0.215 ▲        3      4.8k
+控えた：1350 回、メモリの最大 6.4GB
+  1400    0.203 ▼        3      5.6k
+控えた：1400 回、メモリの最大 6.4GB
+  1450    0.198 ▼        3      6.4k
+控えた：1450 回、メモリの最大 6.4GB
+  1500    val 0.150    126.66s
+  1500    0.209 ▲        2      7.2k
+控えた：1500 回、メモリの最大 6.4GB
+  save  0001500_adapters.safetensors
+  1550    0.186 ▼        3      8.0k
+控えた：1550 回、メモリの最大 6.4GB
+  1600    0.204 ▲        3      8.8k
+控えた：1600 回、メモリの最大 6.4GB
+  1650    0.211 ▲        1      9.6k
+控えた：1650 回、メモリの最大 6.9GB
+  1700    0.200 ▼        3     10.4k
+控えた：1700 回、メモリの最大 6.9GB
+  1747    val 0.115    126.19s
+  1747    0.197 ▼        3     11.2k
+控えた：1747 回、メモリの最大 6.9GB
+train ███████████▉░░░░░░░░░░░░░░░░░░  40% ·   697/1,747

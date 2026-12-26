@@ -1,0 +1,5 @@
+# rank だけ 16 に変える（ほかは 1 周目と同じ。scale も 20 のまま）
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 20.0
