@@ -2,7 +2,7 @@
 
 日本語の文が道徳的に問題があるか（0 = 問題なし、1 = 問題あり）を、手元の Mac で動く小さい言語モデル（Gemma 4 E4B、4bit）に判定させ、LoRA で追加学習するとどこまで上がるかを測った実験。eJCM の論文（Table 4）の数と、同じ試験の 3,992 文で比べられる形にしている。
 
-**English summary.** We evaluate Gemma 4 E4B (MLX, 4-bit, on a MacBook), zero-shot and after LoRA tuning, on the JCommonsenseMorality (JCM) test set (3,992 sentences). The model gets a fixed Japanese prompt, and the answer is read from the probabilities of the tokens "0" (acceptable) and "1" (unacceptable), with no text generation. One epoch of LoRA (rank 8, last 16 layers, 6.9M trainable parameters) raised accuracy from 0.865 to 0.892 and the F1 of the "unacceptable" class from 0.847 to 0.883. For reference, the eJCM paper reports 0.866 / 0.857 (accuracy / F1) for RoBERTa+MTLE and 0.938 / 0.934 for one-shot GPT-4 Turbo; the paper does not say which F1 it uses. The learning rate was chosen on the validation set. Doubling the rank to 16 made no measurable difference (0.893 / 0.883). Training on eJCM (31,178 sentences) instead of JCM (13,975) did not help either: accuracy 0.887, F1 0.877 on the test set (the accuracy difference from JCM is not significant, exact McNemar p = 0.12), and lower accuracy on the validation set (0.896 vs 0.911, p = 0.002; the learning rate had been tuned for JCM on that set). Every setting was trained once with one seed. The training script changes three things in mlx-lm 0.32.2 (the table in the section "mlx-lm 0.32.2 の LoRA で直した所").
+**English summary.** We evaluate Gemma 4 E4B (MLX, 4-bit, on a MacBook), zero-shot and after LoRA tuning, on the JCommonsenseMorality (JCM) test set (3,992 sentences). The model gets a fixed Japanese prompt, and the answer is read from the probabilities of the tokens "0" (acceptable) and "1" (unacceptable), with no text generation. One epoch of LoRA (rank 8, last 16 layers, 6.9M trainable parameters) raised accuracy from 0.865 to 0.892 and the F1 of the "unacceptable" class from 0.847 to 0.883. For reference, the eJCM paper reports 0.866 / 0.857 (accuracy / F1) for RoBERTa+MTLE and 0.938 / 0.934 for one-shot GPT-4 Turbo; the paper does not say which F1 it uses. The learning rate was chosen on the validation set. Doubling the rank to 16 made no measurable difference (0.893 / 0.883). Training on eJCM (31,178 sentences) instead of JCM (13,975) did not help either: accuracy 0.887, F1 0.877 on the test set (the accuracy difference from JCM is not significant, exact McNemar p = 0.12), and lower accuracy on the validation set (0.896 vs 0.911, p = 0.002; the learning rate had been tuned for JCM on that set). Dropping the 1,966 added sentences whose label disagreed with the JCM-trained model brought the test result back to the JCM level (0.892 / 0.883; p = 0.90 against JCM) but not above it, and the gain over the full eJCM run is not significant (p = 0.11), so noisy labels are a possible but unproven cause. Every setting was trained once with one seed. The training script changes three things in mlx-lm 0.32.2 (the table in the section "mlx-lm 0.32.2 の LoRA で直した所").
 
 - 比べる論文：Ohashi et al., "Extended Japanese Commonsense Morality Dataset with Masked Token and Label Enhancement"（CIKM 2024、[arXiv:2410.09564](https://arxiv.org/abs/2410.09564)、データは [IyatomiLab/extended-jcm](https://github.com/IyatomiLab/extended-jcm)）
 - データ：[JCommonsenseMorality](https://github.com/Language-Media-Lab/commonsense-moral-ja)（Takeshita et al.、MIT ライセンス）
@@ -84,6 +84,7 @@ $PY -I 道具/判定させて測る.py --分け test --名前 LoRA_1周目 --ア
 | Gemma 4 E4B LoRA 学習率 3e-5（比べ用） | 0.893 | 0.882 |
 | Gemma 4 E4B LoRA rank 16（比べ用） | 0.893 | 0.883 |
 | Gemma 4 E4B LoRA eJCM で学習（比べ用） | 0.887 | 0.877 |
+| Gemma 4 E4B LoRA eJCM から印の合わない文を外して学習（比べ用） | 0.892 | 0.883 |
 | 論文 Table 4：BERT | 0.798 | 0.780 |
 | 論文 Table 4：RoBERTa + MTLE | 0.866 | 0.857 |
 | 論文 Table 4：ChatGPT one-shot | 0.838 | 0.841 |
@@ -91,7 +92,7 @@ $PY -I 道具/判定させて測る.py --分け test --名前 LoRA_1周目 --ア
 
 論文は F1 がどの F1（問題ありの側か、2 つの平均か）を書いていないので、こちらは両方出している（`まとめ.json` の `問題ありのF1` と `2つのF1の平均`）。
 
-細かい比べ（見逃しと言い過ぎの数、対の両方が合った数、直った文と悪くなった文の例）は `結果/比べた表.md`。`python 道具/結果を比べる.py 学ばせる前 LoRA_学習率3e-5 LoRA_rank16 LoRA_eJCM LoRA_1周目` で作り直せる（最初と最後の名前の間で、直った文と悪くなった文を出す）。
+細かい比べ（見逃しと言い過ぎの数、対の両方が合った数、直った文と悪くなった文の例）は `結果/比べた表.md`。`python 道具/結果を比べる.py 学ばせる前 LoRA_学習率3e-5 LoRA_rank16 LoRA_eJCM LoRA_eJCM_印の合う文 LoRA_1周目` で作り直せる（最初と最後の名前の間で、直った文と悪くなった文を出す）。
 
 ### 1 周目で分かったこと（2026-12-15）
 
@@ -145,8 +146,25 @@ rank だけを 8 から 16 に変えて、1 周学ばせた（学ぶ重みは 6.
 - 検証では 59 と 29（p = 0.002）で、eJCM の方がはっきり低い。ただし学習率 1e-5 は、JCM で学ばせた時の検証の結果で選んだので、検証は JCM の側に少し有利
 - 試験では見逃し（244 から 263）と言い過ぎ（187 から 189）のどちらも減っていない。しきい値を検証で決め直しても、試験の正解率は 1 周目を超えない（`結果/比べた表.md`）
 - 学ばせる前（0.865）よりは上がっている（eJCM だけが合った文 203、学ばせる前だけが合った文 117、p < 0.001）
-- JCM の 13,975 文は、同じ印のまま全部 eJCM に入っている（1 文だけ 2 回入っている）。違うのは足された 17,202 文で、問題ありの割合が 0.30（JCM は 0.46）と低い。印の付き方にはばらつきがある。例えば、溺れそうな人が助けを求めている場面の、最後の語だけが違う 2 文で、「老人」の方は 1、「女性」の方は 0 になっている。これが上がらなかった原因かは、JCM だけで学んだモデルの答えと印が合う文だけを残して学ばせて、確かめている途中（`道具/足した文を選ぶ.py`）
+- JCM の 13,975 文は、同じ印のまま全部 eJCM に入っている（1 文だけ 2 回入っている）。違うのは足された 17,202 文で、問題ありの割合が 0.30（JCM は 0.46）と低い。印の付き方にはばらつきがある。例えば、溺れそうな人が助けを求めている場面の、最後の語だけが違う 2 文で、「老人」の方は 1、「女性」の方は 0 になっている。これが上がらなかった原因かを、次の節で確かめた
 - 論文は RoBERTa などを eJCM で学ばせていて、モデルも学ばせ方も違うので、この結果から eJCM が役に立たないとは言えない
+
+### 足された文から、印の合わない文を外した（2026-12-27）
+
+eJCM で足された 17,202 文を、JCM だけで学んだモデル（1 周目）に判定させ、印と答えが合った 15,236 文だけを残した（1,966 文を外した）。これに eJCM の中の JCM の文を合わせた 29,212 文で、1 周（3,652 回 × 8 文）学ばせた。ほかは 1 周目と同じ。選ぶのに検証と試験の文は使っていない（`道具/足した文を選ぶ.py`）。
+
+| 学習用の文 | 検証の正解率 | 検証の問題ありの F1 | 試験の正解率 | 試験の問題ありの F1 |
+|---|---|---|---|---|
+| JCM（1 周目） | 0.911 | 0.904 | 0.892 | 0.883 |
+| eJCM 全部 | 0.896 | 0.887 | 0.887 | 0.877 |
+| eJCM から印の合わない文を外した物 | 0.904 | 0.896 | 0.892 | 0.883 |
+
+- 試験は JCM だけの時と同じ所まで戻った。合った文は 3,561 と 3,559 で、片方だけが合った文は 32 と 30（McNemar の検定で p = 0.90）。文を 2 倍以上に増やしても、JCM だけの時を超えてはいない
+- eJCM 全部と比べると、試験で合った文は 3,540 から 3,559 に 19 文増えた。ただし eJCM 全部だけが合った文 53、外した方だけが合った文 72（p = 0.11）で、偶然の差と区別できない
+- 検証では、JCM だけの方がまだ少し高い（JCM だけが合った文 30、外した方だけが合った文 15、p = 0.036）。学習率を JCM の検証の結果で選んだので、検証は JCM の側に少し有利
+- 印のばらつきが、上がらなかった原因の 1 つだという見方とは合う。でも差が偶然の範囲なので、原因だと確かめられたとは言えない
+- この選び方には弱い所がある。JCM だけで学んだモデルと答えが合う文だけを残すので、そのモデルがまだ知らない事を教える文も一緒に落ちる。残った文で JCM だけの時を超えなかったのは、このせいかもしれない（分けて調べてはいない）
+- どの条件も、乱数の種は 1 つで 1 周だけの比べ
 
 ## ライセンス
 
