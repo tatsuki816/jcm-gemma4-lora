@@ -2,7 +2,7 @@
 
 日本語の文が道徳的に問題があるか（0 = 問題なし、1 = 問題あり）を、手元の Mac で動く小さい言語モデル（Gemma 4 E4B、4bit）に判定させ、LoRA で追加学習するとどこまで上がるかを測った実験。eJCM の論文（Table 4）の数と、同じ試験の 3,992 文で比べられる形にしている。
 
-**English summary.** We evaluate Gemma 4 E4B (MLX, 4-bit, on a MacBook), zero-shot and after LoRA tuning, on the JCommonsenseMorality (JCM) test set (3,992 sentences). The model gets a fixed Japanese prompt, and the answer is read from the probabilities of the tokens "0" (acceptable) and "1" (unacceptable), with no text generation. One epoch of LoRA (rank 8, last 16 layers, 6.9M trainable parameters) raised accuracy from 0.865 to 0.892 and the F1 of the "unacceptable" class from 0.847 to 0.883. For reference, the eJCM paper reports 0.866 / 0.857 (accuracy / F1) for RoBERTa+MTLE and 0.938 / 0.934 for one-shot GPT-4 Turbo; the paper does not say which F1 it uses. The learning rate was chosen on the validation set. Doubling the rank to 16 made no measurable difference (0.893 / 0.883). Training on eJCM (31,178 sentences) instead of JCM (13,975) did not help either: accuracy 0.887, F1 0.877 on the test set (the accuracy difference from JCM is not significant, exact McNemar p = 0.12), and lower accuracy on the validation set (0.896 vs 0.911, p = 0.002; the learning rate had been tuned for JCM on that set). Dropping the 1,966 added sentences whose label disagreed with the JCM-trained model brought the test result back to the JCM level (0.892 / 0.883; p = 0.90 against JCM) but not above it, and the gain over the full eJCM run is not significant (p = 0.11), so noisy labels are a possible but unproven cause. Every setting was trained once with one seed. The training script changes three things in mlx-lm 0.32.2 (the table in the section "mlx-lm 0.32.2 の LoRA で直した所").
+**English summary.** We evaluate Gemma 4 E4B (MLX, 4-bit, on a MacBook), zero-shot and after LoRA tuning, on the JCommonsenseMorality (JCM) test set (3,992 sentences). The model gets a fixed Japanese prompt, and the answer is read from the probabilities of the tokens "0" (acceptable) and "1" (unacceptable), with no text generation. One epoch of LoRA (rank 8, last 16 layers, 6.9M trainable parameters) raised accuracy from 0.865 to 0.892 and the F1 of the "unacceptable" class from 0.847 to 0.883. For reference, the eJCM paper reports 0.866 / 0.857 (accuracy / F1) for RoBERTa+MTLE and 0.938 / 0.934 for one-shot GPT-4 Turbo; the paper does not say which F1 it uses. The learning rate was chosen on the validation set. Doubling the rank to 16 made no measurable difference (0.893 / 0.883). Training on eJCM (31,178 sentences) instead of JCM (13,975) did not help either: accuracy 0.887, F1 0.877 on the test set (the accuracy difference from JCM is not significant, exact McNemar p = 0.12), and lower accuracy on the validation set (0.896 vs 0.911, p = 0.002; the learning rate had been tuned for JCM on that set). Dropping the 1,966 added sentences whose label disagreed with the JCM-trained model brought the test result back to the JCM level (0.892 / 0.883; p = 0.90 against JCM) but not above it, and the gain over the full eJCM run is not significant (p = 0.11), so noisy labels are a possible but unproven cause. We then repeated the three training sets with seeds 1 and 2 (three runs each; the decision rule was written down before the results). Mean test accuracy was 0.891 for JCM, 0.889 for the filtered eJCM and 0.883 for the full eJCM. The order was the same for all three seeds, but the mean gaps (at most 33 sentences) did not exceed the largest spread caused by the seed alone (38 sentences), so by our rule the test differences remain inconclusive. On the validation set, the full eJCM stayed below JCM (28 sentences on average, seed spread at most 21). All other figures here are for seed 0, and the learning-rate and rank comparisons were run with one seed only. The training script changes three things in mlx-lm 0.32.2 (the table in the section "mlx-lm 0.32.2 の LoRA で直した所").
 
 - 比べる論文：Ohashi et al., "Extended Japanese Commonsense Morality Dataset with Masked Token and Label Enhancement"（CIKM 2024、[arXiv:2410.09564](https://arxiv.org/abs/2410.09564)、データは [IyatomiLab/extended-jcm](https://github.com/IyatomiLab/extended-jcm)）
 - データ：[JCommonsenseMorality](https://github.com/Language-Media-Lab/commonsense-moral-ja)（Takeshita et al.、MIT ライセンス）
@@ -90,9 +90,11 @@ $PY -I 道具/判定させて測る.py --分け test --名前 LoRA_1周目 --ア
 | 論文 Table 4：ChatGPT one-shot | 0.838 | 0.841 |
 | 論文 Table 4：GPT-4 Turbo one-shot | 0.938 | 0.934 |
 
+上の表の LoRA は、どれも乱数の種が 0 の 1 回の数。JCM、eJCM、印の合わない文を外した eJCM の 3 つは、種を変えて 3 回ずつ学ばせた平均も下の「乱数の種を変えて 3 回ずつ学ばせた」にある。
+
 論文は F1 がどの F1（問題ありの側か、2 つの平均か）を書いていないので、こちらは両方出している（`まとめ.json` の `問題ありのF1` と `2つのF1の平均`）。
 
-細かい比べ（見逃しと言い過ぎの数、対の両方が合った数、直った文と悪くなった文の例）は `結果/比べた表.md`。`python 道具/結果を比べる.py 学ばせる前 LoRA_学習率3e-5 LoRA_rank16 LoRA_eJCM LoRA_eJCM_印の合う文 LoRA_1周目` で作り直せる（最初と最後の名前の間で、直った文と悪くなった文を出す）。
+細かい比べ（見逃しと言い過ぎの数、対の両方が合った数、直った文と悪くなった文の例）は `結果/比べた表.md`。`python 道具/結果を比べる.py 学ばせる前 LoRA_学習率3e-5 LoRA_rank16 LoRA_eJCM LoRA_eJCM_種1 LoRA_eJCM_種2 LoRA_eJCM_印の合う文 LoRA_eJCM_印の合う文_種1 LoRA_eJCM_印の合う文_種2 LoRA_1周目_種1 LoRA_1周目_種2 LoRA_1周目` で作り直せる（最初と最後の名前の間で、直った文と悪くなった文を出す）。
 
 ### 1 周目で分かったこと（2026-12-15）
 
@@ -164,7 +166,36 @@ eJCM で足された 17,202 文を、JCM だけで学んだモデル（1 周目�
 - 検証では、JCM だけの方がまだ少し高い（JCM だけが合った文 30、外した方だけが合った文 15、p = 0.036）。学習率を JCM の検証の結果で選んだので、検証は JCM の側に少し有利
 - 印のばらつきが、上がらなかった原因の 1 つだという見方とは合う。でも差が偶然の範囲なので、原因だと確かめられたとは言えない
 - この選び方には弱い所がある。JCM だけで学んだモデルと答えが合う文だけを残すので、そのモデルがまだ知らない事を教える文も一緒に落ちる。残った文で JCM だけの時を超えなかったのは、このせいかもしれない（分けて調べてはいない）
-- どの条件も、乱数の種は 1 つで 1 周だけの比べ
+- この節の数は、どの条件も乱数の種が 1 つで 1 周だけの比べ。種を変えるとどうなるかを、次の節で確かめた
+
+### 乱数の種を変えて 3 回ずつ学ばせた（2026-12-30）
+
+ここまでの差（試験で 2 文から 21 文）が、乱数の種を変えても残るかを見るために、JCM、eJCM 全部、印の合わない文を外した eJCM の 3 つを、種 1 と種 2 でも 1 周ずつ学ばせた。種で変わるのは、LoRA の初めの値と、学習の文の順番。差の見方は、結果が出る前に `結果/種を変える前に決めた見方.md` に書いた。
+
+試験の 3,992 文で合った文の数：
+
+| 学習用の文 | 種 0 | 種 1 | 種 2 | 平均 | 平均の正解率 | 平均の問題ありの F1 | 種で動いた幅 |
+|---|---|---|---|---|---|---|---|
+| JCM だけ | 3,561 | 3,548 | 3,561 | 3,556.7 | 0.891 | 0.882 | 13 |
+| 印の合わない文を外した eJCM | 3,559 | 3,544 | 3,539 | 3,547.3 | 0.889 | 0.880 | 20 |
+| eJCM 全部 | 3,540 | 3,528 | 3,502 | 3,523.3 | 0.883 | 0.869 | 38 |
+
+同じ種どうしで引いた差（文の数）。3 つの種で向きがそろい、平均の差が種で動いた幅の一番大きい物（試験 38、検証 21）を超えたら「残った」とする：
+
+| 引き算 | 試験（種 0、1、2） | 試験の平均の差 | 試験の判定 | 検証（種 0、1、2） | 検証の平均の差 | 検証の判定 |
+|---|---|---|---|---|---|---|
+| 外した eJCM − eJCM 全部 | +19、+16、+37 | +24.0 | はっきりしない | +15、+17、+31 | +21.0 | はっきりしない |
+| 外した eJCM − JCM だけ | −2、−4、−22 | −9.3 | はっきりしない | −15、−3、−3 | −7.0 | はっきりしない |
+| eJCM 全部 − JCM だけ | −21、−20、−59 | −33.3 | はっきりしない | −30、−20、−34 | −28.0 | 種を変えても残った |
+
+- 試験では、どの種でも「JCM だけ、外した eJCM、eJCM 全部」の順に多く合った。ただし平均の差は、同じ条件で種だけを変えた時に動く幅（38 文）を超えなかったので、先に決めた見方では、3 つの差はどれも「はっきりしない」
+- 検証では、eJCM 全部が JCM だけより低い差が残った。学習率を JCM の検証の結果で選んだので、検証は JCM の側に少し有利なのは前と同じ
+- 種 0 の 1 回では「印の合わない文を外すと、JCM だけと同じ所まで戻る」ように見えた（2 文差）。種 1 と 2 でも JCM だけを超えず、種 2 では 22 文低かった。同じ種どうしで比べて、文を増やした方が JCM だけを超えた回は、6 回のうち 1 回も無い
+- 同じ条件でも、種だけで試験の合った文が 13 から 38 文動いた。1 回ずつの比べで出ていた 2 文から 21 文の差は、この幅と区別しにくい。学習率と rank の比べは種 0 の 1 回だけなので、そこの小さい差も同じように読む必要がある
+- ここからは、先に決めた見方には無く、結果を見た後で気付いた事。種で大きく動いたのは、見逃しと言い過ぎの釣り合いだった（eJCM 全部の見逃しは 263、305、371、言い過ぎは 189、159、119）。しきい値を検証で決め直すと、試験の正解率の 3 回の平均は、JCM だけ 0.890、外した eJCM 0.890、eJCM 全部 0.889 とほぼ並ぶ。試験の差の多くは、どれだけ「1」と答えやすいかの違いだった可能性がある（決め直した後の種ごとの数は `結果/比べた表.md`）
+- 印の合わない文を選ぶのに使ったモデルは、どの種でも同じ物（JCM だけ、種 0）なので、選び方のばらつきはこの結果に入っていない
+
+表の全部は `結果/種ごとの表.md`（`python -I 道具/種ごとに比べる.py` で作り直せる）。学ばせる時は、上の「動かし方」の `--seed 0` を `--seed 1` か `--seed 2` に変える。
 
 ## ライセンス
 

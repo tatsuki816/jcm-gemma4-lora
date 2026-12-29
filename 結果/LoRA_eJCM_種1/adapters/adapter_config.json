@@ -1,0 +1,42 @@
+{
+    "adapter_path": "\u7d50\u679c/LoRA_eJCM_\u7a2e1/adapters",
+    "batch_size": 8,
+    "clear_cache_threshold": 0,
+    "config": null,
+    "data": "\u30c7\u30fc\u30bf/\u5b66\u7fd2\u7528_eJCM",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 3898,
+    "learning_rate": 1e-05,
+    "lora_parameters": {
+        "rank": 8,
+        "dropout": 0.0,
+        "scale": 20.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 256,
+    "model": "~/local-ai/models/gemma-4-e4b-it-4bit",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 500,
+    "seed": 1,
+    "steps_per_eval": 500,
+    "steps_per_report": 50,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 50
+}
